@@ -137,7 +137,7 @@
                     <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white text-xl">
                         🌿
                     </div>
-                    <span class="text-2xl font-bold text-gray-800">HarvestHub</span>
+                    <span class="text-2xl font-bold text-gray-800">Si-tani</span>
                 </a>
             </div>
 
