@@ -9,13 +9,23 @@ use Illuminate\Support\Str;
 
 class ProdukController extends Controller
 {
+    // public function index()
+    // {
+    //     return view('produk.index', [
+    //         'produks' => Produk::with('kategori')->latest()->get(),
+    //         'kategoris' => Kategori::all()
+    //     ]);
+    // }
+
     public function index()
     {
         return view('produk.index', [
+            'title' => 'Produk',
             'produks' => Produk::with('kategori')->latest()->get(),
             'kategoris' => Kategori::all()
         ]);
     }
+
 
     public function store(Request $request)
     {
@@ -38,6 +48,13 @@ class ProdukController extends Controller
 
         return back()->with('success', 'Produk berhasil ditambahkan');
     }
+    // public function edit(Produk $produk)
+    // {
+    //     return view('produk.edit', [
+    //         'produk' => $produk,
+    //         'kategoris' => Kategori::all(),
+    //     ]);
+    // }
 
     public function update(Request $request, Produk $produk)
     {

@@ -128,7 +128,7 @@
         </div>
     </el-disclosure>
 </nav> --}}
-<nav class="bg-warm-beige border-b border-gray-200" x-data="{ mobileMenuOpen: false }">
+<nav class="bg-warm-beige border-b border-gray-200 py-3" x-data="{ mobileMenuOpen: false }">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 items-center justify-between">
             <!-- Logo -->
@@ -146,7 +146,7 @@
                 <div class="flex items-center space-x-8">
                     <a href="{{ route('dashboard') }}"
                         class="pb-1 border-b-2 {{ request()->routeIs('dashboard') ? 'border-green-600 text-green-600' : 'border-transparent text-gray-700 hover:text-green-600 hover:border-green-600' }} text-sm font-medium transition">
-                        dashboard
+                        Dashboard
                     </a>
                     <a href="{{ route('dashboard') }}"
                         class="pb-1 border-b-2 {{ request()->routeIs('dashboard') ? 'border-green-600 text-green-600' : 'border-transparent text-gray-700 hover:text-green-600 hover:border-green-600' }} text-sm font-medium transition">
@@ -156,10 +156,37 @@
                         class="pb-1 border-b-2 {{ request()->routeIs('dashboard') ? 'border-green-600 text-green-600' : 'border-transparent text-gray-700 hover:text-green-600 hover:border-green-600' }} text-sm font-medium transition">
                         Kategori
                     </a>
-                    <a href="{{ route('dashboard') }}"
+                    {{-- <a href="{{ route('dashboard') }}"
                         class="pb-1 border-b-2 {{ request()->routeIs('dashboard') ? 'border-green-600 text-green-600' : 'border-transparent text-gray-700 hover:text-green-600 hover:border-green-600' }} text-sm font-medium transition">
                         Tambahkan
-                    </a>
+                    </a> --}}
+                    @auth
+                        <div class="relative" x-data="{ openTambah: false }">
+                            <button @click="openTambah = !openTambah"
+                                class="flex items-center gap-1 pb-1 border-b-2 border-transparent text-gray-700 hover:text-green-600 hover:border-green-600 text-sm font-medium transition">
+                                Tambahkan
+                                <!-- icon panah -->
+                                <svg class="w-4 h-4 transition-transform" :class="openTambah ? 'rotate-180' : ''"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <!-- DROPDOWN -->
+                            <div x-show="openTambah" @click.away="openTambah = false" x-transition
+                                class="absolute z-20 mt-2 w-40 rounded-md bg-white shadow-lg border">
+                                <a href="/produk" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Produk
+                                </a>
+                                <a href="/kategori" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Kategori
+                                </a>
+                            </div>
+                        </div>
+                    @endauth
+
+
                 </div>
             </div>
 
@@ -251,7 +278,7 @@
         <div class="space-y-1 px-4 pt-2 pb-3">
             <a href="{{ route('dashboard') }}"
                 class="block rounded-md {{ request()->routeIs('dashboard') ? 'bg-green-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600' }} px-3 py-2 text-base font-medium transition">
-                dashboard
+                Dashboard
             </a>
             <a href="#"
                 class="block rounded-md {{ request()->routeIs('dashboard') ? 'bg-green-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600' }} px-3 py-2 text-base font-medium transition">
@@ -261,10 +288,28 @@
                 class="block rounded-md {{ request()->routeIs('dashboard') ? 'bg-green-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600' }} px-3 py-2 text-base font-medium transition">
                 Kategori
             </a>
-            <a href="#"
-                class="block rounded-md {{ request()->routeIs('dashboard') ? 'bg-green-50 text-green-600' : 'text-gray-700 hover:bg-gray-50 hover:text-green-600' }} px-3 py-2 text-base font-medium transition">
-                Tambahkan
-            </a>
+            <div x-data="{ openTambahMobile: false }">
+                <button @click="openTambahMobile = !openTambahMobile"
+                    class="w-full flex justify-between items-center rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-green-600 transition">
+                    Tambahkan
+                    <svg class="w-4 h-4 transition-transform" :class="openTambahMobile ? 'rotate-180' : ''"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div x-show="openTambahMobile" x-transition class="pl-4">
+                    <a href="/produk"
+                        class="block rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-green-600">
+                        Produk
+                    </a>
+                    <a href="/kategori"
+                        class="block rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-green-600">
+                        Kategori
+                    </a>
+                </div>
+            </div>
+
         </div>
 
         @auth

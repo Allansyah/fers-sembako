@@ -1,11 +1,16 @@
 <x-layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     <div x-data="{ openTambah: false, openEdit: false, editData: {} }">
 
         <div class="flex justify-between mb-4">
-            <h1 class="text-2xl font-bold">Kategori</h1>
-            <button @click="openTambah=true" class="bg-green-600 text-white px-4 py-2 rounded">
+            <h1 class="text-2xl font-bold"></h1>
+            {{-- <button @click="openTambah=true" class="bg-green-600 text-white px-4 py-2 rounded">
+                + Tambah
+            </button> --}}
+            <button @click="openTambah=true" class="bg-green-600 text-white px-4 py-2 rounded mr-24">
                 + Tambah
             </button>
+
         </div>
 
         @if (session('success'))

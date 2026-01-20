@@ -20,16 +20,15 @@
 
     <div class="min-h-full">
         {{-- bawah navbar --}}
-        <x-navbar />
+        {{-- <x-navbar /> --}}
+        <x-navbar></x-navbar>
 
         {{-- faris header --}}
-        <header class="relative bg-white shadow-sm">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl font-bold tracking-tight text-gray-900">Dashboard</h1>
-            </div>
-        </header>
-        <main class=>
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <x-header>{{ $title }}</x-header>
+
+        {{-- konten --}}
+        <main class="bg-white min-h-screen">
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 text-primary-green">
                 {{ $slot }}
                 <!-- Your content -->
             </div>

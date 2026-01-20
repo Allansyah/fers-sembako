@@ -8,11 +8,20 @@ use Illuminate\Http\Request;
 
 class KategoriController extends Controller
 {
+    // public function index()
+    // {
+    //     $kategoris = Kategori::latest()->get();
+    //     return view('kategori.index', compact('kategoris'));
+    // }
+
     public function index()
     {
+        $title = 'Kategori';
         $kategoris = Kategori::latest()->get();
-        return view('kategori.index', compact('kategoris'));
+
+        return view('kategori.index', compact('title', 'kategoris'));
     }
+
 
     public function store(Request $request)
     {

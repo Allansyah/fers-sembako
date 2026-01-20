@@ -9,6 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head> --}}
 <x-layout>
+    <x-slot:title>{{ $title }}</x-slot:title>
     <div class="bg-gray-50 font-sans">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <div class="min-h-screen flex">
