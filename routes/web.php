@@ -51,3 +51,13 @@ Route::middleware('auth')->group(function () {
     Route::put('/produk/{produk}', [ProdukController::class, 'update'])->name('produk.update');
     Route::delete('/produk/{produk}', [ProdukController::class, 'destroy'])->name('produk.destroy');
 });
+
+
+
+
+Route::get(
+    '/faris',
+    function () {
+        return view('auth.register');
+    }
+);
